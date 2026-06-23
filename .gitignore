@@ -10,6 +10,7 @@ dist/
 build/
 *.egg-info/
 clab-*/
+.claude/
 
 # Regenerable NetBox OpenAPI schema dump (fetch from /api/schema/?format=json)
 docs/netbox-openapi-*.json
