@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetBox Source-of-Truth Data Model — simple-bgp lab</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #f6f7f9;
+    --text: #1f2430;
+    --text-dim: #5b6573;
+    --line: #7e8aa0;
+    --amber-stroke: #c08a2e;
+
+    --blue-bg: #e3effb;   --blue-bd: #4a90d9;   --blue-tx: #1b4f86;
+    --green-bg: #e3f6ea;  --green-bd: #3fae6b;  --green-tx: #1d6b3c;
+    --purple-bg: #efe7fb; --purple-bd: #8a63d2; --purple-tx: #4a2f86;
+    --amber-bg: #fbf1dd;  --amber-bd: #d9a441;  --amber-tx: #8a5e15;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171c;
+      --panel: #1c2128;
+      --text: #e6e9ee;
+      --text-dim: #9aa4b2;
+      --line: #6b7686;
+      --amber-stroke: #d9a441;
+
+      --blue-bg: #15293f;   --blue-bd: #4a90d9;   --blue-tx: #9cc6f2;
+      --green-bg: #15301f;  --green-bd: #3fae6b;  --green-tx: #8fdfaa;
+      --purple-bg: #241a3a; --purple-bd: #8a63d2; --purple-tx: #c5aef0;
+      --amber-bg: #2e2410;  --amber-bd: #d9a441;  --amber-tx: #ecc878;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 48px; }
+  h1 { font-size: 20px; font-weight: 650; margin: 0 0 4px; }
+  .sub { color: var(--text-dim); font-size: 13px; margin: 0 0 20px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid color-mix(in srgb, var(--line) 30%, transparent);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  .t  { font-size: 14px; font-weight: 600; }
+  .th { font-size: 14px; font-weight: 600; }
+  .ts { font-size: 12px; }
+
+  .c-blue   rect, rect.c-blue   { fill: var(--blue-bg);   stroke: var(--blue-bd); }
+  .c-green  rect, rect.c-green  { fill: var(--green-bg);  stroke: var(--green-bd); }
+  .c-purple rect, rect.c-purple { fill: var(--purple-bg); stroke: var(--purple-bd); }
+  .c-amber  rect, rect.c-amber  { fill: var(--amber-bg);  stroke: var(--amber-bd); }
+  rect { stroke-width: 1.4; }
+
+  .tier-label { fill: var(--text-dim); letter-spacing: 0.06em; }
+  .box-title  { fill: var(--text); }
+  .c-blue   .box-title { fill: var(--blue-tx); }
+  .c-green  .box-title { fill: var(--green-tx); }
+  .c-purple .box-title { fill: var(--purple-tx); }
+  .c-amber  .box-title { fill: var(--amber-tx); }
+  .box-sub  { fill: var(--text-dim); }
+  .legend-tx { fill: var(--text-dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>NetBox Source-of-Truth Data Model</h1>
+  <p class="sub">simple-bgp lab — five NetBox tiers feeding the render &rarr; preview &rarr; confirm &rarr; push &rarr; verify pipeline to FRR.</p>
+  <div class="card">
+<svg viewBox="0 0 680 452" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>NetBox source-of-truth data model for the simple-bgp lab</title>
+<desc>Five tiers of NetBox objects (foundation types, devices, interfaces, IPAM, BGP intent) feeding a render-preview-confirm-push-verify pipeline to FRR routers.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M1,1 L9,5 L1,9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<text class="ts tier-label" x="44" y="80" text-anchor="start">TYPES</text>
+<text class="ts tier-label" x="44" y="138" text-anchor="start">DEVICES</text>
+<text class="ts tier-label" x="44" y="196" text-anchor="start">PORTS</text>
+<text class="ts tier-label" x="44" y="254" text-anchor="start">IPAM</text>
+<text class="ts tier-label" x="44" y="314" text-anchor="start">INTENT</text>
+
+<g class="c-blue">
+<rect x="120" y="56" width="93" height="40" rx="8"/>
+<rect x="225" y="56" width="93" height="40" rx="8"/>
+<rect x="330" y="56" width="93" height="40" rx="8"/>
+<rect x="435" y="56" width="93" height="40" rx="8"/>
+<rect x="540" y="56" width="93" height="40" rx="8"/>
+<text class="th box-title" x="166" y="80" text-anchor="middle">Site</text>
+<text class="th box-title" x="271" y="80" text-anchor="middle">Vendor</text>
+<text class="th box-title" x="376" y="80" text-anchor="middle">Platform</text>
+<text class="th box-title" x="481" y="80" text-anchor="middle">Role</text>
+<text class="th box-title" x="586" y="80" text-anchor="middle">Dev Type</text>
+</g>
+
+<line x1="378" y1="96" x2="378" y2="111" stroke="var(--line)" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+<g class="c-blue">
+<rect x="198" y="112" width="150" height="44" rx="8"/>
+<rect x="408" y="112" width="150" height="44" rx="8"/>
+<text class="th box-title" x="273" y="131" text-anchor="middle">r1</text>
+<text class="ts box-sub" x="273" y="146" text-anchor="middle">ASN 65001 &middot; active</text>
+<text class="th box-title" x="483" y="131" text-anchor="middle">r2</text>
+<text class="ts box-sub" x="483" y="146" text-anchor="middle">ASN 65002 &middot; active</text>
+</g>
+
+<line x1="378" y1="156" x2="378" y2="171" stroke="var(--line)" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+<g class="c-blue">
+<rect x="198" y="172" width="150" height="40" rx="8"/>
+<rect x="408" y="172" width="150" height="40" rx="8"/>
+<text class="th box-title" x="273" y="189" text-anchor="middle">r1 interfaces</text>
+<text class="ts box-sub" x="273" y="204" text-anchor="middle">eth0 &middot; lo</text>
+<text class="th box-title" x="483" y="189" text-anchor="middle">r2 interfaces</text>
+<text class="ts box-sub" x="483" y="204" text-anchor="middle">eth0 &middot; lo</text>
+</g>
+
+<line x1="378" y1="212" x2="378" y2="227" stroke="var(--line)" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+<g class="c-green">
+<rect x="120" y="228" width="140" height="44" rx="8"/>
+<rect x="308" y="228" width="140" height="44" rx="8"/>
+<rect x="496" y="228" width="140" height="44" rx="8"/>
+<text class="th box-title" x="190" y="247" text-anchor="middle">ASN</text>
+<text class="ts box-sub" x="190" y="262" text-anchor="middle">65001 / 65002</text>
+<text class="th box-title" x="378" y="247" text-anchor="middle">Prefix</text>
+<text class="ts box-sub" x="378" y="262" text-anchor="middle">10.255/16 &middot; 172.20.20/24</text>
+<text class="th box-title" x="566" y="247" text-anchor="middle">IP Address</text>
+<text class="ts box-sub" x="566" y="262" text-anchor="middle">/32 loop &middot; /24 link</text>
+</g>
+
+<line x1="378" y1="272" x2="378" y2="287" stroke="var(--line)" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+<g class="c-purple">
+<rect x="228" y="288" width="300" height="44" rx="8"/>
+<text class="th box-title" x="378" y="307" text-anchor="middle">Local Context &mdash; BGP</text>
+<text class="ts box-sub" x="378" y="322" text-anchor="middle">router-id &middot; neighbors &middot; advertised networks</text>
+</g>
+
+<line x1="44" y1="350" x2="636" y2="350" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+<line x1="378" y1="332" x2="378" y2="365" stroke="var(--line)" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+<g class="c-amber">
+<rect x="124" y="366" width="78" height="40" rx="8"/>
+<rect x="210" y="366" width="78" height="40" rx="8"/>
+<rect x="296" y="366" width="78" height="40" rx="8"/>
+<rect x="382" y="366" width="78" height="40" rx="8"/>
+<rect x="468" y="366" width="78" height="40" rx="8"/>
+<rect x="554" y="366" width="78" height="40" rx="8"/>
+<text class="th box-title" x="163" y="390" text-anchor="middle">NetBox</text>
+<text class="th box-title" x="249" y="390" text-anchor="middle">Render</text>
+<text class="th box-title" x="335" y="390" text-anchor="middle">Preview</text>
+<text class="th box-title" x="421" y="390" text-anchor="middle">Confirm</text>
+<text class="th box-title" x="507" y="390" text-anchor="middle">Push FRR</text>
+<text class="th box-title" x="593" y="390" text-anchor="middle">Verify</text>
+</g>
+<line x1="202" y1="386" x2="209" y2="386" stroke="var(--amber-stroke)" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="288" y1="386" x2="295" y2="386" stroke="var(--amber-stroke)" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="374" y1="386" x2="381" y2="386" stroke="var(--amber-stroke)" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="460" y1="386" x2="467" y2="386" stroke="var(--amber-stroke)" stroke-width="1.4" marker-end="url(#arrow)"/>
+<line x1="546" y1="386" x2="553" y2="386" stroke="var(--amber-stroke)" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+<rect class="c-blue"   x="120" y="424" width="12" height="12" rx="3"/>
+<text class="ts legend-tx" x="138" y="434" text-anchor="start">DCIM</text>
+<rect class="c-green"  x="210" y="424" width="12" height="12" rx="3"/>
+<text class="ts legend-tx" x="228" y="434" text-anchor="start">IPAM</text>
+<rect class="c-purple" x="300" y="424" width="12" height="12" rx="3"/>
+<text class="ts legend-tx" x="318" y="434" text-anchor="start">Intent</text>
+<rect class="c-amber"  x="400" y="424" width="12" height="12" rx="3"/>
+<text class="ts legend-tx" x="418" y="434" text-anchor="start">Pipeline</text>
+</svg>
+  </div>
+</div>
+</body>
+</html>

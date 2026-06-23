@@ -1,0 +1,12 @@
+{
+  "devices": [
+    {
+      "name": "leaf01",
+      "status": "active",
+      "site": "lab-dc1",
+      "role": "Leaf Switch",
+      "device_type": "vEOS-lab",
+      "manufacturer": "Arista"
+    }
+  ]
+}

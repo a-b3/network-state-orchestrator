@@ -1,0 +1,23 @@
+{
+  "site": {
+    "name": "lab-dc1",
+    "slug": "lab-dc1"
+  },
+  "manufacturer": {
+    "name": "Arista",
+    "slug": "arista"
+  },
+  "device_role": {
+    "name": "Leaf Switch",
+    "slug": "leaf-switch",
+    "color": "2196f3"
+  },
+  "device_type": {
+    "model": "vEOS-lab",
+    "slug": "veos-lab"
+  },
+  "device": {
+    "name": "leaf01",
+    "status": "active"
+  }
+}

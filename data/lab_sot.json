@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "purpose": "Forward source-of-truth design target for the simple-bgp lab (r1/r2 FRR). Drives the next phase: config render -> preview -> confirm -> push -> verify.",
+    "status": "design target, not yet consumed by code",
+    "relationship_to_existing": "The tested leaf01 path (data/netbox_seed.json + data/expected_inventory.json) remains the current working inventory slice. This file is the richer r1/r2 intent the push phase builds on; its device list will eventually subsume expected_inventory.json once the loader understands interfaces, IPs, ASNs, and local context data.",
+    "see": "docs/data-model.md for conventions, allowed values, and decisions."
+  },
+
+  "site": { "name": "lab-dc1", "slug": "lab-dc1" },
+  "manufacturer": { "name": "FRRouting", "slug": "frrouting" },
+  "platform": { "name": "FRR", "slug": "frr" },
+  "device_role": { "name": "Router", "slug": "router", "color": "2196f3" },
+  "device_type": { "model": "frr", "slug": "frr", "manufacturer": "frrouting" },
+
+  "rirs": [
+    { "name": "RFC 6996 Private", "slug": "rfc6996-private", "is_private": true }
+  ],
+
+  "asns": [
+    { "asn": 65001, "rir": "rfc6996-private" },
+    { "asn": 65002, "rir": "rfc6996-private" }
+  ],
+
+  "prefixes": [
+    { "prefix": "10.255.0.0/16",  "status": "active", "description": "lab loopbacks" },
+    { "prefix": "172.20.20.0/24", "status": "active", "description": "containerlab mgmt / eBGP peering" }
+  ],
+
+  "devices": [
+    {
+      "name": "r1",
+      "status": "active",
+      "site": "lab-dc1",
+      "role": "router",
+      "device_type": "frr",
+      "platform": "frr",
+      "local_asn": 65001,
+      "interfaces": [
+        { "name": "eth0", "type": "virtual", "enabled": true, "ip": "172.20.20.11/24" },
+        { "name": "lo",   "type": "virtual", "enabled": true, "ip": "10.255.1.1/32", "primary": true }
+      ],
+      "local_context_data": {
+        "bgp": {
+          "local_asn": 65001,
+          "router_id": "10.255.1.1",
+          "neighbors": [
+            { "peer_ip": "172.20.20.12", "peer_asn": 65002, "description": "to-r2" }
+          ],
+          "networks": ["10.255.1.1/32"]
+        }
+      }
+    },
+    {
+      "name": "r2",
+      "status": "active",
+      "site": "lab-dc1",
+      "role": "router",
+      "device_type": "frr",
+      "platform": "frr",
+      "local_asn": 65002,
+      "interfaces": [
+        { "name": "eth0", "type": "virtual", "enabled": true, "ip": "172.20.20.12/24" },
+        { "name": "lo",   "type": "virtual", "enabled": true, "ip": "10.255.2.2/32", "primary": true }
+      ],
+      "local_context_data": {
+        "bgp": {
+          "local_asn": 65002,
+          "router_id": "10.255.2.2",
+          "neighbors": [
+            { "peer_ip": "172.20.20.11", "peer_asn": 65001, "description": "to-r1" }
+          ],
+          "networks": ["10.255.2.2/32"]
+        }
+      }
+    }
+  ]
+}
